@@ -3,10 +3,9 @@ import "@/App.css";
 import { motion } from "framer-motion";
 import { ArrowUpRight, ArrowRight, Rocket, Brain } from "lucide-react";
 import { TiltCard } from "@/components/TiltCard";
+import { HeroScene } from "@/components/HeroScene";
 import { TOOLS, FEATURES } from "@/data/tools";
 
-const HERO_SPHERE =
-  "https://images.unsplash.com/photo-1658487476847-a180f98870d0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwyfHwzZCUyMGhvbG9ncmFwaGljJTIwZ2xhc3MlMjBzcGhlcmV8ZW58MHx8fHwxNzgzNzUwOTcxfDA&ixlib=rb-4.1.0&q=85";
 const GRID_TEXTURE =
   "https://images.unsplash.com/photo-1689718107045-513b35f1a356?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMDNkJTIwZmxvYXRpbmclMjBzaGFwZXMlMjBkYXJrJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3ODM3NTA5NzB8MA&ixlib=rb-4.1.0&q=85";
 
@@ -75,22 +74,15 @@ const Hero = () => {
       data-testid="hero-section"
       className="relative flex min-h-screen items-center justify-center px-6 pt-28"
     >
-      {/* Floating 3D spheres */}
-      <motion.img
-        src={HERO_SPHERE}
-        alt=""
+      {/* Real WebGL 3D scene */}
+      <HeroScene />
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 55% 45% at 50% 45%, rgba(3,3,5,0.82) 0%, rgba(3,3,5,0.35) 55%, rgba(3,3,5,0) 100%)",
+        }}
         aria-hidden="true"
-        className="absolute left-[6%] top-[22%] hidden h-40 w-40 rounded-full object-cover opacity-80 mix-blend-screen blur-[1px] md:block"
-        animate={{ y: [0, -26, 0], rotate: [0, 8, 0] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.img
-        src={HERO_SPHERE}
-        alt=""
-        aria-hidden="true"
-        className="absolute right-[8%] bottom-[18%] hidden h-56 w-56 rounded-full object-cover opacity-70 mix-blend-screen md:block"
-        animate={{ y: [0, 30, 0], rotate: [0, -10, 0] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
       />
 
       <motion.div
