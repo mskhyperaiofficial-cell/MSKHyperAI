@@ -1,0 +1,83 @@
+{
+  "theme": "Dark Mode Only",
+  "archetype": "ARCHETYPE 7: ELECTRIC & NEON (Future, Speed, Disruption) mixed with LUXURY (Premium, Depth)",
+  "typography": {
+    "headings": {
+      "family": "'Unbounded', sans-serif",
+      "weights": ["700", "900"],
+      "usage": "Use tight letter spacing (tracking-tighter) for massive hero text. Apply text-transparent bg-clip-text with a dynamic gradient for the main headline.",
+      "import_url": "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Unbounded:wght@400;700;900&display=swap"
+    },
+    "body": {
+      "family": "'Outfit', sans-serif",
+      "weights": ["300", "400", "500"],
+      "usage": "Clean geometric body text with high legibility. Use text-white/60 or text-white/80 for contrast."
+    }
+  },
+  "colors": {
+    "base": {
+      "background": "#030305",
+      "surface": "rgba(255, 255, 255, 0.02)",
+      "surface_glass": "rgba(15, 15, 20, 0.6)",
+      "border": "rgba(255, 255, 255, 0.1)"
+    },
+    "accents": {
+      "primary": "#00F0FF",
+      "secondary": "#FF007F",
+      "tertiary": "#8A2BE2"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "rgba(255, 255, 255, 0.6)",
+      "gradient": "linear-gradient(135deg, #00F0FF 0%, #8A2BE2 50%, #FF007F 100%)"
+    }
+  },
+  "visual_enhancers": {
+    "glassmorphism": "Use heavy backdrop-blur-2xl with extremely low opacity white backgrounds (bg-white/5) and a 1px solid border of border-white/10. Add an inner box-shadow: inset 0 1px 0 rgba(255,255,255,0.1) to give the edge a crisp highlight.",
+    "background_effects": "Massive blurred glowing orbs in the background. Use divs with w-[50vw] h-[50vw] rounded-full blur-[120px] absolute behind content. Position a cyan one top left, a purple one bottom right. Animate them slowly with Framer Motion.",
+    "3d_interactions": "CRITICAL: EVERY CARD MUST TILT ON HOVER. Use Framer Motion's useMotionValue, useSpring, and useTransform to create a 3D tilt effect tied to the mouse position. The container must have perspective (e.g., perspective: 1000px) and the card must have transform-style: preserve-3d. When hovering, inner elements should use translateZ to pop out of the card."
+  },
+  "layouts": {
+    "hero": "Full viewport height (min-h-screen) with absolute center alignment for text. Central massive heading with gradient text. Float the 3D holographic sphere images around the text using framer-motion (animate y up and down).",
+    "tools_grid": "Bento Grid or 3-column equal grid with wide gaps (gap-8). Container needs relative positioning. Cards must feel like floating 3D glass tiles.",
+    "spacing": "Generous. Use py-32 for sections to give the 3D effects breathing room."
+  },
+  "component_instructions": {
+    "cards": "3D Glass Cards: bg-white/[0.02] border border-white/10 rounded-3xl p-8 relative overflow-hidden backdrop-blur-xl. On hover, increase border to white/30 and add an outer glowing shadow (shadow-[0_0_30px_rgba(0,240,255,0.2)]). Text and buttons inside the card must have translateZ(30px) applied so they float above the card surface.",
+    "buttons": "Pill-shaped (rounded-full). Glassy background with a glowing gradient border. Must scale up slightly on hover (scale-105) and have a box-shadow glow. Arrow icon should translateX(4px) on hover.",
+    "badges": "Small pill-shaped tags (e.g., AI-Powered, Free to Use). bg-white/10 border border-white/20 text-xs tracking-widest uppercase font-semibold text-white/80. Add a subtle backdrop-blur."
+  },
+  "image_urls": [
+    {
+      "url": "https://images.unsplash.com/photo-1658487476847-a180f98870d0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwyfHwzZCUyMGhvbG9ncmFwaGljJTIwZ2xhc3MlMjBzcGhlcmV8ZW58MHx8fHwxNzgzNzUwOTcxfDA&ixlib=rb-4.1.0&q=85",
+      "description": "3D Holographic Glass Sphere (Iridescent bubbles)",
+      "category": "Hero Section - Floating 3D Object. Place this as an absolute element in the hero, animating up and down smoothly to create depth."
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1689718107045-513b35f1a356?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMDNkJTIwZmxvYXRpbmclMjBzaGFwZXMlMjBkYXJrJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3ODM3NTA5NzB8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Abstract 3D floating shapes dark background",
+      "category": "Background Texture behind the Tools Grid section. Mask it with opacity-20 and mix-blend-screen."
+    }
+  ],
+  "libraries": {
+    "required": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "instructions": "Main agent must install and heavily rely on framer-motion for the 3D physics, mouse tracking, and floating animations. Do not rely on plain CSS for complex 3D math."
+  },
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+    "You MUST NOT apply universal transition (e.g., transition: all). Always add transitions for specific interactive elements excluding transforms.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "All interactive and key informational elements MUST include a data-testid attribute.",
+    "CRITICAL 3D REQUIREMENT: Since the user specifically requested 'everything 3d', you MUST implement mouse-tracking 3D tilt on all tool cards using Framer Motion. The cards should physically tilt based on cursor position (rotateX and rotateY mapped to cursor coordinates).",
+    "Add 'perspective: 1000px' to the grid containers and 'transform-style: preserve-3d' to the cards. The inner contents of the cards must have a positive translateZ (e.g., translateZ(50px)) so they literally pop out of the screen when tilted.",
+    "Ensure the application strictly runs in Dark Mode to match the neon 3D holographic vibe."
+  ]
+}
